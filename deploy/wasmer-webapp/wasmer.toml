@@ -1,0 +1,11 @@
+[package]
+name = "REPLACE-WITH-YOUR-WASMER-USER/texmex-webapp"
+version = "0.1.0"
+description = "TRUE-MDX — static webapp (Nodewave + classic dashboard shell)"
+
+[dependencies]
+"sharrattj/static-web-server" = "^2"
+
+[fs]
+# Serve this directory (the one holding index.html and nodewave/).
+"/public" = "."

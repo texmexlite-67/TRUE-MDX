@@ -1,0 +1,48 @@
+name: true-mdx
+services:
+  - name: true-mdx-bot
+    type: web
+    docker:
+      dockerfile: Dockerfile
+    ports:
+      - port: 3000
+        protocol: http
+    routes:
+      - path: /
+        port: 3000
+    health_checks:
+      - http:
+          port: 3000
+          path: /health
+    # Persistent storage: the WhatsApp session (session/) and the bot database
+    # (data/) MUST survive redeploys. Without a volume, every deploy forces a
+    # fresh pair and wipes settings, channels and reactions.
+    volumes:
+      - name: true-mdx-session
+        mount_path: /app/session
+      - name: true-mdx-data
+        mount_path: /app/data
+    env:
+      - key: BOT_NAME
+        value: TRUE-MDX
+      - key: OWNER_NAME
+        value: TEXMEX
+      - key: OWNER_NUMBER
+        value: "254715442684"
+      - key: CUSTOM_PAIRING_CODE
+        value: TEXMEX01
+      - key: USE_CUSTOM_PAIRING_CODE
+        value: "true"
+      - key: PORT
+        value: "3000"
+      - key: MODE
+        value: public
+      - key: PREFIX
+        value: "."
+      - key: TZ
+        value: Africa/Nairobi
+      # Set these in the Koyeb dashboard, not here — this file is committed.
+      #   SESSION_ID        portable session string (survives wiped disks)
+      #   DEEPSEEK_API_KEY  enables .ai
+      #   DASHBOARD_KEY     locks the Nodewave write routes
+      #   OWNER_NUMBER      your number with country code, no +

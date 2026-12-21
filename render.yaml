@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: true-mdx
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_NAME
+        value: TRUE-MDX
+      - key: OWNER_NAME
+        value: TEXMEX
+      - key: OWNER_NUMBER
+        value: 254715442684
+      - key: PREFIX
+        value: .
+      - key: MODE
+        value: public
+      - key: CUSTOM_PAIRING_CODE
+        value: TEXMEX01
+      - key: USE_CUSTOM_PAIRING_CODE
+        value: "true"
+      - key: TZ
+        value: Africa/Nairobi
+      - key: SESSION_ID
+        sync: false
+      - key: DASHBOARD_KEY
+        sync: false
+    disk:
+      name: true-mdx-session
+      mountPath: /app/session
+      sizeGB: 1

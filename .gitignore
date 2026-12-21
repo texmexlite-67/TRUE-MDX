@@ -1,0 +1,43 @@
+node_modules/
+dist/
+.env
+*.log
+
+# local secrets (never commit)
+.secrets/
+
+# runtime state — must never be tracked or a pull can overwrite a live session
+session/
+data/
+uploads/
+creds.json
+texmex-db.json
+
+# caches and artifacts
+.cache/
+.npm/
+baze-app/
+
+# packaging
+*.zip
+Unselected files/
+
+# bulky local previews / screenshots
+preview-*.png
+baze-*.png
+r[0-9]-*.png
+resp-*.png
+final-*.png
+mc-*.png
+nw-*.png
+qr*.png
+nexus-*.png
+mission-*.png
+bg-*.png
+theme-*.png
+dashboard-*.png
+pairing-*.png
+TRUE-MDX-v*.*
+
+.DS_Store
+npm-debug.log*

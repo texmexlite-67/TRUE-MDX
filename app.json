@@ -1,0 +1,74 @@
+{
+  "name": "TRUE-MDX",
+  "description": "TRUE-MDX \u2014 Universal Multi-Device WhatsApp Bot by TEXMEX",
+  "repository": "https://github.com/texmexlite-67/TEMEX-MD",
+  "keywords": [
+    "whatsapp-bot",
+    "baileys",
+    "multi-device",
+    "true-mdx",
+    "nodejs"
+  ],
+  "stack": "heroku-24",
+  "buildpacks": [
+    {
+      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest.git"
+    },
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "env": {
+    "BOT_NAME": {
+      "description": "Display name of your WhatsApp bot",
+      "value": "TRUE-MDX",
+      "required": true
+    },
+    "OWNER_NAME": {
+      "description": "Bot owner display name",
+      "value": "TEXMEX",
+      "required": true
+    },
+    "OWNER_NUMBER": {
+      "description": "Owner WhatsApp phone number with country code (no +, e.g. 254712345678)",
+      "value": "254715442684",
+      "required": false
+    },
+    "SESSION_ID": {
+      "description": "Portable TRUE-MDX~ session string (leave blank to pair through the public Web Pairing Hub)",
+      "value": "",
+      "required": false
+    },
+    "PREFIX": {
+      "description": "Command trigger prefix",
+      "value": ".",
+      "required": true
+    },
+    "MODE": {
+      "description": "Bot command mode: public or private",
+      "value": "public",
+      "required": true
+    },
+    "ANTI_DELETE": {
+      "description": "Recover deleted messages: dm, chat, or off",
+      "value": "dm",
+      "required": false
+    },
+    "AUTO_STATUS_VIEW": {
+      "description": "Automatically view WhatsApp Status updates",
+      "value": "true",
+      "required": false
+    },
+    "DASHBOARD_KEY": {
+      "description": "Optional secret to protect administrative dashboard/API actions; public pairing remains available.",
+      "value": "",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}
