@@ -48,6 +48,35 @@ async function runSelfTests() {
   else process.env.PUTER_MODEL = priorPuterModel;
   console.log('✅ Puter AI token-gated fallback and provider order verified');
 
+  // The local TEXMEX AI bridge is opt-in and must lead the chain: it points
+  // at TEMMEX-MD's /api/ai on this host and inherits that bot's provider
+  // chain, so one key configured there serves both bots. With the URL unset
+  // the provider must not appear at all — otherwise every call would burn a
+  // round trip to a dead endpoint before falling through to the next one.
+  const priorTexmexUrl = process.env.TEXMEX_AI_URL;
+  delete process.env.TEXMEX_AI_URL;
+  assert.ok(
+    !getProviderChain().some((provider) => provider.name === 'TexmexLocal'),
+    'TexmexLocal must stay absent until TEXMEX_AI_URL is set'
+  );
+  process.env.TEXMEX_AI_URL = 'http://127.0.0.1:20241/api/ai/';
+  const localChain = getProviderChain();
+  const localIndex = localChain.findIndex((provider) => provider.name === 'TexmexLocal');
+  assert.equal(localIndex, 0, 'TexmexLocal must lead the chain when configured');
+  assert.equal(
+    localChain[localIndex].url,
+    'http://127.0.0.1:20241/api/ai',
+    'a trailing slash on TEXMEX_AI_URL must be stripped'
+  );
+  assert.equal(localChain[localIndex].kind, 'local');
+  assert.ok(
+    localChain.some((provider) => provider.name === 'Pollinations'),
+    'the keyless safety net must survive the bridge being added'
+  );
+  if (priorTexmexUrl === undefined) delete process.env.TEXMEX_AI_URL;
+  else process.env.TEXMEX_AI_URL = priorTexmexUrl;
+  console.log('✅ Local TEXMEX AI bridge (TexmexLocal) is opt-in and leads the chain');
+
   // 1. Plugin Loader Test
   const summary = await loadPlugins();
   assert.ok(summary.totalCommands >= 50, `Expected >=50 commands, got ${summary.totalCommands}`);
