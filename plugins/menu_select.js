@@ -56,44 +56,6 @@ function stateStore() {
 }
 
 export default [
-  {
-    name: 'pick',
-    aliases: ['select', 'choose'],
-    category: 'core',
-    description: 'Run the item you picked from a menu list.',
-
-    async execute({ sock, m, args, prefix, cmdName }) {
-      const st = stateStore().get(m.chat);
-      if (!st?.items?.length) {
-        await m.reply(
-          `⚠️ Nothing to pick from. Open a list first with *${prefix}menu*`
-        );
-        return;
-      }
-
-      const chosen = resolveSelection(
-        m.message?.conversation ? m.message : { message: { conversation: args[0] || '' } },
-        st.items.map((i) => i.id)
-      ) || (args[0] && st.items.find((i) => i.id.endsWith(args[0]))?.id);
-
-      if (!chosen) {
-        await m.reply(
-          `⚠️ Pick a number between 1 and ${st.items.length}, or tap a row in the list.`
-        );
-        return;
-      }
-
-      const item = st.items.find((i) => i.id === chosen);
-      await m.reply(
-        sciFiCard('RUNNING ⚡', [
-          `You picked *${item.label}*`,
-          '',
-          `Type  *${prefix}${item.command}*  to open it, or reply with anything else.`,
-          item.description ? `\n_${item.description}_` : ''
-        ].filter(Boolean))
-      );
-    }
-  },
 
   {
     name: 'categories',
